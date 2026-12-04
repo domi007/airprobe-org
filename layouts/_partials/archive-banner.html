@@ -1,0 +1,15 @@
+{{/* The banner shown on top of every archived page. */}}
+<div id="archive-banner" role="note">
+  <div class="ab-inner">
+    <a class="ab-home" href="/" title="airprobe.org home">airprobe.org</a>
+    <strong class="ab-title">Archived airprobe.org content</strong>
+    <span class="ab-detail">
+      A read-only copy of the airprobe project site
+      (<a href="{{ .Params.original }}">{{ site.Params.origin | replaceRE "^https?://" "" }}</a>),
+      restored from the <a href="https://web.archive.org/">Internet Archive</a>.
+      {{ with .Params.captured }}This page was captured on {{ time.Format "January 2, 2006" (time .) }}{{ end }}
+      {{ with .Params.wayback }}(<a href="{{ . }}">original capture</a>).{{ end }}
+      Grey links marked <span class="wayback-sample">↗</span> lead to pages that are only in the Wayback Machine; grey text without a link was never archived.
+    </span>
+  </div>
+</div>

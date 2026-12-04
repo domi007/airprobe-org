@@ -1,0 +1,105 @@
+---
+title: "hardware"
+url: "/archive/wiki/hardware/"
+trac_path: "/wiki/hardware"
+kind: "wiki"
+css: ["wiki"]
+original: "https://svn.berlin.ccc.de/projects/airprobe/wiki/hardware"
+captured: "2016-08-06T17:02:14Z"
+wayback: "https://web.archive.org/web/20160806170214/https://svn.berlin.ccc.de/projects/airprobe/wiki/hardware"
+---
+<div class="noprint" id="pagepath">
+<a class="pathentry first" href="/archive/" title="View WikiStart">wiki:</a><a class="pathentry" href="/archive/wiki/hardware/" title="View hardware">hardware</a>
+</div>
+
+
+<div class="wiki" id="content">
+<div class="wikipage searchable">
+<div class="trac-content" id="wikipage"><h2 id="Hardware">Hardware</h2>
+<p>
+Description of some hardware which could be used for the project.
+</p>
+<h2 id="USRP">USRP</h2>
+<p>
+<strong>Universal Software Radio Peripheral</strong> is a device which allows you to create a software radio. Device is connected to computer via USB or Gigagbit ethernet port. Signal processing is done with software (GNU Radio) in the computer. USRP is designed to allow general purpose computers to function as high bandwidth software radios, it is doing all of the waveform-specific processing, like modulation and demodulation, on the host computer. USRP has an open design and all software, including drivers, is opensource.
+</p>
+<p>
+USRP consist of a <a class="ext-link" href="http://gnuradio.org/trac/wiki/UsrpFAQ/Intro/Mobo"><span class="icon">​</span>USRP motherboard</a> and several <a class="ext-link" href="http://gnuradio.org/trac/wiki/List_of_USRP_daughterboards"><span class="icon">​</span>USRP daughterboards</a>, which serve as the RF frontend. Doughterboards are Receivers, Transmitters and Transceivers. There can be 2 to 4 daughterboards connected to USRP. There are USRP and USRP2 device, the former is available since September 2008.
+</p>
+<p>
+USRP works under Linux (2.6 kernel), Windows, Max OS X (PPC and Intel processors), FreeBSD and NetBSD.
+</p>
+<p>
+<strong>GNU Radio</strong> is a free software development toolkit that provides the signal processing runtime and processing blocks to implement software radios. GNU Radio applications are primarily written using the Python programming language, while the supplied, performance-critical signal processing path is implemented in C++ using processor floating point extensions where available. Thus, the developer is able to implement real-time, high-throughput radio systems in a simple-to-use, rapid-application-development environment. While not primarily a simulation tool, GNU Radio does support development of signal processing algorithms using pre-recorded or generated data, avoiding the need for actual RF hardware. Under Ubuntu you can install it by package <em>gnuradio</em>.
+</p>
+<p>
+So for receiving GSM signals you need:
+</p>
+<ul><li>USRP (700 USD)
+</li><li><a class="ext-link" href="http://gnuradio.org/trac/wiki/UsrpDBoardDBSRX"><span class="icon">​</span>DBSRX daughterboard</a>, which can receive frequencies from 800MHz to 2.4GHz (150 USD)
+</li><li><a class="ext-link" href="http://www.ettus.com/images/LP0926.jpg"><span class="icon">​</span>LP0926 900 Mhz - 2.6 Ghz Log Periodic PCB Antenna</a> (35 USD)
+</li><li>SMA-M to SMA-M Cable (30 USD)
+</li><li>GNU Radio software (no cost)
+</li></ul><p>
+Which is around 700 EUR.
+</p>
+<p>
+Additional info:
+</p>
+<ul><li><a class="ext-link" href="http://gnuradio.org/trac/attachment/wiki/UsrpFAQ/USRP_Documentation.pdf"><span class="icon">​</span>USRP documentation</a>
+</li><li><a class="ext-link" href="http://gnuradio.org/trac/wiki/List_of_USRP_daughterboards"><span class="icon">​</span>List of USRP Daughterboards</a>
+</li><li><a class="ext-link" href="http://www.ettus.com/orderpage.html"><span class="icon">​</span>Price list and ordering</a>
+</li><li><a class="ext-link" href="http://gnuradio.org/trac/wiki"><span class="icon">​</span>GNU Radio documentation</a>
+</li></ul><h2 id="FPGA">FPGA</h2>
+<p>
+Field-programmable gate array (FPGA) is a device (usually PCI card) which can be programmed with hardware description language (HDL). HDL is language for formal description of electronic circuits, which can describe the circuit's operation, its design and organization, and tests to verify its operation by means of simulation. FPGA could be programmed to do almost any digital function.
+</p>
+<p>
+To get FPGA working, you need to describe a "logic function", then you compile it and get the binary file, connect FPGA and upload that file to it.
+</p>
+<p>
+FPGA costs from 1500 to 2000 USD, but you can also <a class="ext-link" href="http://www.atmel.com/products/fpga/"><span class="icon">​</span>order some free samples</a>. There are several FPGA producers, but the biggest are Xilinx, Altera, Lattice, Actel and Quicklogic.
+</p>
+<p>
+<a class="ext-link" href="http://www.myhdl.org"><span class="icon">​</span>MyHDL</a> is an open source Python package that lets you go from Python to silicon. With MyHDL, you can use Python as a hardware description and verification language. Furthermore, you can convert implementation-oriented MyHDL code to Verilog (hardware description language used to model electronic systems) and VHDL (VHSIC hardware description language, which is used as a design-entry language for FPGA's) automatically. 
+</p>
+<h2 id="CUDA">CUDA</h2>
+<p>
+CUDA is the compute engine in NVIDIA graphics processing units or GPUs, that is accessible to software developers through industry standard programming languages. CUDA is the compute engine in NVIDIA graphics processing units or GPUs, that can be used for computing. CUDA is architected to support all computational interfaces, including C and new open standards like OpenCL and DX11 Compute. Third party wrappers are also available for Python. CUDA API is available Windows, Linux and Mac OS X platform.
+</p>
+<p>
+There is a project called Pyrit, which aim is to crack WPA-PSK and WPA2-PSK with CUDA compute engine. The performance gain for real-world-attacks is in the range of three orders of magnitude. 
+</p>
+<p>
+Additional info:
+</p>
+<ul><li><a class="ext-link" href="http://www.nvidia.com/object/cuda_get.html"><span class="icon">​</span>CUDA development tools</a>
+</li><li><a class="ext-link" href="http://www.nvidia.com/object/cuda_learn_products.html"><span class="icon">​</span>CUDA-enabled products</a>
+</li></ul><h2 id="COPACOBANA">COPACOBANA</h2>
+<p>
+COPACOBANA, the Cost-Optimized Parallel COde Breaker, is an FPGA-based device which is optimized for running cryptanalytical algorithms. COPACOBANA is very fast, cost-optimized and parallelized. Standard VHDL and Verilog code can be compiled and loaded onto COPACOBANA. For instance, to break DES in 6.4 days in average you need 32640 PC's or 1 COPACOBANA, while power consumption of COPACOBANA is also much lower. Cost of device is about 10.000 USD
+</p>
+<p>
+Timo Gendrullis, Martin Novotny and Andy Ruppiz from Horst Görtz Institute for IT-Security at Ruhr-University Bochum, published a paper <a class="ext-link" href="http://eprint.iacr.org/2008/147"><span class="icon">​</span>A Real-World Attack Breaking A5/1 within Hours</a>. They found that with the knowledge of only 64 bits of keystream, COPACOBANA is able to reveal the corresponding internal 64-bit state of the cipher in about 7 hours on average.
+</p>
+<p>
+Additional info:
+</p>
+<ul><li><a class="ext-link" href="http://www.copacobana.org/"><span class="icon">​</span>Official site</a>
+</li><li><a class="ext-link" href="http://www.copacobana.org/paper/CHES2006_copacobana_slides.pdf"><span class="icon">​</span>Introduction slides</a>
+</li><li>Presentation <a class="ext-link" href="http://rump2008.cr.yp.to/a8a0e7f348e5661c79c218e6265ce4b6.pdf"><span class="icon">​</span>Breaking Ciphers with Special Purpose Hardware</a>
+</li></ul></div>
+<div class="trac-modifiedby">
+<span><a class="wayback" href="https://web.archive.org/web/2017/https://svn.berlin.ccc.de/projects/airprobe/wiki/hardware?action=diff&amp;version=5" title="Not part of this archive: opens the copy in the Internet Archive Wayback Machine">Last modified</a> <span class="trac-date" title="Jan 28, 2009, 12:42:46 PM">on Jan 28, 2009</span></span>
+
+</div>
+</div>
+</div>
+<div id="altlinks">
+<h3>Download in other formats:</h3>
+<ul>
+<li class="last first">
+<a href="/archive/wiki-source/hardware.txt" rel="nofollow">Plain Text</a>
+</li>
+</ul>
+</div>

@@ -1,0 +1,38 @@
+{{- /* Trac-style page shell used by every archived page (archive/single.html, archive/list.html). */ -}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }}{{ if not .IsSection }} – airprobe{{ end }} (archived)</title>
+  <meta name="description" content="Archived page of the airprobe GSM air-interface analysis project.">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="stylesheet" href="/archive/chrome/common/css/trac.css">
+  {{- range .Params.css }}
+  <link rel="stylesheet" href="/archive/chrome/common/css/{{ . }}.css">
+  {{- end }}
+  <link rel="stylesheet" href="/css/archive.css">
+  <link rel="icon" href="/archive/chrome/common/trac.ico" type="image/x-icon">
+</head>
+<body>
+  {{ partial "archive-banner.html" . }}
+  <div id="banner">
+    <div id="header">
+      <a id="logo" href="/archive/"><span class="site-name">airprobe</span></a>
+    </div>
+  </div>
+  <div id="mainnav" class="nav">
+    <ul>
+      <li class="first{{ if eq .Params.kind "wiki" }} active{{ end }}"><a href="/archive/">Wiki</a></li><li{{ if eq .Params.kind "milestone" "roadmap" }} class="active"{{ end }}><a href="/archive/roadmap/">Roadmap</a></li><li class="last{{ if eq .Params.kind "ticket" "report" }} active{{ end }}"><a href="/archive/report/">View Tickets</a></li>
+    </ul>
+  </div>
+  <div id="main">
+    {{ .Content }}
+  </div>
+  <div id="footer" lang="en"><hr>
+    <a id="tracpowered" href="https://trac.edgewall.org/"><img src="/archive/chrome/common/trac_logo_mini.png" height="30" width="107" alt="Trac Powered"></a>
+    <p class="left">Originally powered by <strong>Trac 1.0.4</strong><br>By <a href="https://www.edgewall.org/">Edgewall Software</a>.</p>
+    <p class="right">Archived copy, hosted at <a href="/">airprobe.org</a><br>in tribute to the airprobe project.</p>
+  </div>
+</body>
+</html>

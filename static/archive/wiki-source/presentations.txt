@@ -1,0 +1,31 @@
+== Presentations and papers on the project topics ==
+
+Here are some presentation and papers on the project topics (GSM, A5, etc.).
+
+ * [http://www.cs.ucl.ac.uk/staff/t.pagtzis/wireless/gsm/radio.html GSM: Radio interface], basic introduction to GSM.
+ * [http://www2.informatik.hu-berlin.de/~goeller/isdn/GSMDmChannels.pdf About the GSM-Dm-Channels], very nice paper about GSM, suitable for beginners.
+
+ * [http://events.ccc.de/camp/2007/Fahrplan/events/2015.en.html The A5 Cracking Project - Practical attacks on GSM using GNU Radio and FPGAs], presentation at Chaos Communication Camp 2007 by Steve, Joshua Lackey and David Hulton ([http://dewy.fem.tu-ilmenau.de/CCC/CCCamp07/video/m4v/cccamp07-en-2015-The_A5_Cracking_Project.m4v video]).[[BR]]''Note: see the first question from the public and especially the answer.''
+
+ * [http://www.blackhat.com/html/bh-europe-08/bh-eu-08-speakers.html#HultonS Intercepting Mobile Phone/GSM Traffic], presentation at BlackHat Europe 08 by David Hulton and Steve ([http://www.blackhat.com/html/featured_media/bh08-002-Stream-1.mov video]).
+
+ * [http://eprint.iacr.org/2008/147 A Real-World Attack Breaking A5/1 within Hours] - article by Timo Gendrullis, Martin Novotny and Andy Ruppiz about cracking A5 using [http://www.copacobana.org/ COPACOBANA] (special hardware built by [http://en.wikipedia.org/wiki/Field-programmable_gate_array FPGA's].
+
+ * [http://events.ccc.de/congress/2008/Fahrplan/events/3008.en.html Anatomy of smartphone hardware - Dissecting contemporary cellphone hardware], presentation at 25th Chaos Communication Congress by Harald Welte ([http://events.ccc.de/congress/2008/Fahrplan/attachments/1260_25C3-smartphone_anatomy.pdf PDF presentation]).
+
+ * [http://events.ccc.de/congress/2008/Fahrplan/events/2997.en.html Locating Mobile Phones using SS7] presentation at 25th Chaos Communication Congress by Tobias Engel ([http://events.ccc.de/congress/2008/Fahrplan/attachments/1262_25c3-locating-mobile-phones.pdf PDF presentation]).
+
+ * [http://events.ccc.de/congress/2008/Fahrplan/events/3007.en.html Running your own GSM network] presentation at 25th Chaos Communication Congress by Dieter Spaar and Harald Welte ([http://events.ccc.de/congress/2008/Fahrplan/attachments/1259_25C3-OpenBSC.pdf PDF presentation]).
+
+ * [http://jya.com/crack-a5.htm Collection of papers about cracking A5 in 1998 and 1999] by jya.com.
+
+ * [http://pv.fernuni-hagen.de/docs/apc2001-final.pdf A Hardware-Based Attack on the A5/1 Stream Cipher], paper by Jorg Keller and Birgit Seitz, 2001.
+
+ * [http://lasecwww.epfl.ch/~oechslin/publications/crypto03.pdf Making a Faster Cryptanalytic Time-Memory Trade-Off], paper by Philippe Oechslin, 2003
+
+ * [http://lasecwww.epfl.ch/~oechslin/publications/sstic04.pdf Les compromis temps-mémoire et leur utilisation pour casser les mots de passe Windows], paper (in French) by Philippe Oechslin, 2004
+
+ * [http://www.wisdom.weizmann.ac.il/~albi/ac00tradeoff.ps.gz Cryptanalytic Time/Memory/Data Tradeoffs for Stream Ciphers], paper by Alex Biryukov and Adi Shamir, 1976.
+
+ * [http://www.cse.ust.hk/gpuqp/Mars_tr.pdf Mars: A MapReduce Framework on Graphics Processors], paper by Bingsheng He Wenbin, Fang Naga K. Govindaraju and Qiong Luo Tuyong Wang, 2007. MapReduce is a distributed programming framework originally proposed by Google for the ease of development of web search applications on a large number of CPUs. Mars hides the programming complexity of
+the GPU behind the simple and familiar MapReduce interface and is up to 16 times faster than its CPU-based counterpart for six common web applications on a quad-core machine.

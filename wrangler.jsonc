@@ -1,0 +1,12 @@
+// Cloudflare Workers config: Hugo builds the site into ./public, which is served as static assets.
+// No Worker code: every request is a plain static file (free, no request quota).
+{
+  "name": "airprobe-org",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": false }
+}

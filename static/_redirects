@@ -1,0 +1,20 @@
+# airprobe.org used to redirect to the Trac at svn.berlin.ccc.de/projects/airprobe/.
+# Old Trac-style paths, on this domain or with the /projects/airprobe prefix, lead to the archived copy.
+# Plain rules first, wildcard rules after.
+/archive/wiki                     /archive/                 301
+/archive/wiki/                    /archive/                 301
+/archive/wiki/WikiStart           /archive/                 301
+/archive/wiki/WikiStart/          /archive/                 301
+/wiki                             /archive/                 301
+/wiki/                            /archive/                 301
+/wiki/WikiStart                   /archive/                 301
+/roadmap                          /archive/roadmap/         301
+/report                           /archive/report/          301
+/projects/airprobe                /archive/                 301
+/projects/airprobe/               /archive/                 301
+/projects/airprobe/wiki           /archive/                 301
+/projects/airprobe/wiki/WikiStart /archive/                 301
+/wiki/*                           /archive/wiki/:splat      301
+/ticket/*                         /archive/ticket/:splat    301
+/report/*                         /archive/report/:splat    301
+/projects/airprobe/*              /archive/:splat           301

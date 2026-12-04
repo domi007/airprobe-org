@@ -1,0 +1,5 @@
+AirProbe Mailing Lists
+
+* Main: main-subscribe at lists.airprobe.org - the list for general discussions on the project. If in doubt, post here.
+
+* A5: a5-subscribe at lists.airprobe.org - the list for all discussions about A5 decryption, rainbow tables and related subjects. 

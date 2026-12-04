@@ -1,0 +1,72 @@
+---
+title: "airprobe"
+url: "/archive/"
+trac_path: "/wiki/WikiStart"
+kind: "wiki"
+css: ["wiki"]
+original: "https://svn.berlin.ccc.de/projects/airprobe/wiki/WikiStart"
+captured: "2017-03-01T18:17:52Z"
+wayback: "https://web.archive.org/web/20170301181752/https://svn.berlin.ccc.de/projects/airprobe/wiki/WikiStart"
+---
+<div class="noprint" id="pagepath">
+<a class="pathentry first" href="/archive/" title="View WikiStart">wiki:</a><a class="pathentry" href="/archive/" title="View WikiStart">WikiStart</a>
+</div>
+
+
+<div class="wiki" id="content">
+<div class="wikipage searchable">
+<div class="trac-content" id="wikipage"><h1 id="WelcometoAirProbe">Welcome to <a class="wiki" href="/archive/wiki/AirProbe/">AirProbe</a></h1>
+<p>
+<a class="wiki" href="/archive/wiki/AirProbe/">AirProbe</a> is the new home of the former GSM-Sniffer project. The goal is to build an air-interface analysis tool for the GSM (and possible later 3G) mobile phone standard. The prime motivation is to learn the details of the technology, help people who develop other open GSM technology (like <a class="ext-link" href="http://openbts.sf.net"><span class="icon">​</span>OpenBTS</a>, <span class="missing wiki">OpenMoko?</span>, <a class="ext-link" href="http://bs11-abis.gnumonks.org/trac/wiki/OpenBSC"><span class="icon">​</span>BS11/OpenBSC</a> and others) and demonstrate the insecurity of the current standard. 
+</p>
+<p>
+General information about the project can be found in the Wiki. Source code is in the git. Get it using
+</p>
+<pre class="wiki">  $ git clone git://svn.berlin.ccc.de/airprobe
+</pre><p>
+The project mailing lists can be found here: <a class="wiki" href="/archive/wiki/MailingLists/">MailingLists</a>
+</p>
+<p>
+Take a look at the Roadmap for current Milestones that need your contribution. Feel free to generate tickets for these Milestones and work on them.
+</p>
+<h3 id="Structure">Structure</h3>
+<p>
+<a class="wiki" href="/archive/wiki/AirProbe/">AirProbe</a> is divided into three main subprojects: Acquisition, Demodulation and Analysis. 
+</p>
+<p>
+<strong>Acquisition</strong>
+The Acquisition module is hardware dependent and contains everything that has to do with receiving and digitizing the air interface. This is the part that needs to be rewritten for different receiver hardware, so it should be kept small and limited to the necessary functions. Most parts should be inherited from <a class="ext-link" href="http://gnuradio.org/trac"><span class="icon">​</span>GNURadio</a>, to keep workload limited.
+</p>
+<p>
+<strong><a class="wiki" href="/archive/wiki/DeModulation/">DeModulation</a></strong>
+The Demodulation module contains all necessary code to make bits out of the signal captured by Acquisition. It is in principle hardware independent, but should be open to use DSPs is desired. 
+</p>
+<p>
+<strong>Analysis</strong>
+This module contains all the protocol parsing and decoding. Wireshark can be used to handle parts of the visualisation and UI tasks. An important part of the Analysis module is non-realtime A5 <a class="wiki" href="/archive/wiki/DeCryption/">DeCryption</a> based on a generic fast CPU. Realtime or near-realtime A5 dercyption is not a goal of the project. For purposes of protocol analysis and demonstration of insecurities, non-realtime decryption is sufficient. 
+</p>
+<h3 id="WorkinProgress">Work in Progress</h3>
+<ul><li><a class="wiki" href="/archive/wiki/A5Tables/">A5 Tables Hardware</a>
+</li></ul><h3 id="Infopages">Info pages</h3>
+<ul><li><a class="wiki" href="/archive/wiki/hardware/">Some hardware description</a>
+</li><li><a class="wiki" href="/archive/wiki/WorkingWithTheUSRP/">Working With the USRP</a>
+</li><li><a class="wiki" href="/archive/wiki/tracelog/">GSM decoding with Nokia 3310/3390 phone</a>
+</li><li><a class="wiki" href="/archive/wiki/presentations/">Presentations and papers on the project topics</a>
+</li><li><a class="wiki" href="/archive/wiki/simreader/">Some basics about SIM cards and how to build and use SIM Card Reader</a>
+</li><li><a class="wiki" href="/archive/wiki/OTA/">Over-the-Air (OTA) attack</a>
+</li><li><a class="wiki" href="/archive/wiki/A/">Beginners howto</a>
+</li></ul></div>
+<div class="trac-modifiedby">
+<span><a class="wayback" href="https://web.archive.org/web/2017/https://svn.berlin.ccc.de/projects/airprobe/wiki/WikiStart?action=diff&amp;version=25" title="Not part of this archive: opens the copy in the Internet Archive Wayback Machine">Last modified</a> <span class="trac-date" title="Jun 28, 2010, 1:29:03 PM">on Jun 28, 2010</span></span>
+
+</div>
+</div>
+</div>
+<div id="altlinks">
+<h3>Download in other formats:</h3>
+<ul>
+<li class="last first">
+<a href="/archive/wiki-source/WikiStart.txt" rel="nofollow">Plain Text</a>
+</li>
+</ul>
+</div>

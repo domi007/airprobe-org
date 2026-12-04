@@ -1,0 +1,24 @@
+baseURL = "https://airprobe.org/"
+locale = "en-US"
+title = "airprobe.org"
+titleCaseStyle = "none"
+enableRobotsTXT = false
+disableKinds = ["taxonomy", "term", "rss"]
+# Trac wiki page names are case sensitive (wiki/A vs wiki/a): keep URLs exactly as they were.
+disablePathToLower = true
+
+# Archived pages are the HTML that Trac rendered, kept as-is.
+[markup.goldmark.renderer]
+  unsafe = true
+
+[params]
+  description = "A tribute to airprobe, the open-source GSM air-interface analysis tool."
+  # Where the archived pages originally lived (airprobe.org redirected there).
+  origin = "https://svn.berlin.ccc.de/projects/airprobe"
+
+[sitemap]
+  changeFreq = "yearly"
+
+# Allow raw HTML content files (the archived Trac pages).
+[security]
+  allowContent = ['! ^text/org$']

@@ -1,0 +1,141 @@
+---
+title: "simreader"
+url: "/archive/wiki/simreader/"
+trac_path: "/wiki/simreader"
+kind: "wiki"
+css: ["wiki"]
+original: "https://svn.berlin.ccc.de/projects/airprobe/wiki/simreader"
+captured: "2016-08-09T10:19:50Z"
+wayback: "https://web.archive.org/web/20160809101950/https://svn.berlin.ccc.de/projects/airprobe/wiki/simreader"
+---
+<div class="noprint" id="pagepath">
+<a class="pathentry first" href="/archive/" title="View WikiStart">wiki:</a><a class="pathentry" href="/archive/wiki/simreader/" title="View simreader">simreader</a>
+</div>
+
+
+<div class="wiki" id="content">
+<div class="wikipage searchable">
+<div class="trac-content" id="wikipage"><h2 id="SomebasicsaboutSIMcards">Some basics about SIM cards</h2>
+<p>
+Mobile Station consist of Mobile Equipment (GSM mobile phone) and Subscriber Identity Module (SIM card). The separation of Mobile Equipment and SIM means that it is possible to put the SIM into another Mobile Equipment and use it with your own identity.
+</p>
+<p>
+SIM card contains data needed for authentication and identification of mobile phone user in mobile network. SIM consists of the mobile's data bank and free usable memory.
+</p>
+<p>
+<strong>Data bank consists of</strong>:
+</p>
+<ul><li>Administrating data:
+<ul><li>The Personal Identification Number - PIN
+</li><li>The Pin Unblocking Key - PUK
+</li><li>The SIM-Service Table (which indicates which services are allocated, and whether, if allocated, the service is activated. If a service is not allocated or not activated in the SIM, the ME shall not select this service)
+</li></ul></li></ul><ul><li>Authentication and Ciphering:
+<ul><li>The Encoding algorithms (A3, A8), identical to the ones held in the network, and the authentication computation
+</li><li>Ciphering Key Sequence Number (CKSN) (3 bit) identical to the one held in the network
+</li><li>authentication key Ki
+</li><li>encryption key Kc, which originates from Ki key
+</li></ul></li></ul><ul><li>Subscriber specific:
+<ul><li>International Mobile Subscriber Identity - IMSI: IMSI is identifier number of mobile phone user in GSM network. When user introduces himself into GSM network, GSM network associates his calling number with IMSI number. IMSI number should be transferred over the network as rare as possible, instead it there should be used random generated <a class="ext-link" href="http://en.wikipedia.org/wiki/TMSI#TMSI"><span class="icon">​</span>TMSI number</a>. TMSI is limited to local area. IMSI number is usually transferred "over the air" when mobile phone is switched on or when mobile phone changes local area. IMSI number consist of <a class="ext-link" href="http://en.wikipedia.org/wiki/Mobile_country_code"><span class="icon">​</span>Mobile Country Code</a> (MCC) (first 3 characters); Mobile Network Code (MNC - code of mobile network) (2 characters in european or 3 characters in U.S.); Mobile Subscriber Identification Number (MSIN) (the rest characters). Mobile Country Code 901 means International Shared Codes. "901 08" is identification mobile phone without SIM cards (for emergency calls).
+</li><li>Temporary Mobile Subscriber Identity - TMSI, given to the mobile by the network during roaming (to hide the IMSI)
+</li></ul></li></ul><ul><li>Roaming data:
+<ul><li>Local Area Identity - LAI
+</li><li>Preferred PLMNs list (PLMN - Public Land Mobile Network, contains Mobile Country Code (MCC) and Mobile Network Code (MNC))
+</li><li>Forbidden PLMNs list
+</li><li>List of beacon frequencies (ARFCNs (Absolute Radio Frequency Numbers) of the home PLMN)
+</li><li>Storage of location information
+</li></ul></li></ul><ul><li>Personal data of the user:
+<ul><li>Directory number of a mobile radio subscriber MSISDN
+</li><li>Storage of SMS, Telephone Numbers, etc.
+</li></ul></li></ul><p>
+<strong>SIM card also contains the following data</strong>:
+</p>
+<ul><li>ICCID (Integrated Circuit Card ID) or "serial ID of the SIM card" is an identification number of SIM card. It is generated and written to SIM card in the process of "personalisation" of SIM card, usually is also printed on a SIM card. It is 19 characters long (for Phase 2 SIM cards) or 20 characters long (for Phase 1 SIM cards).<br/>
+</li></ul><p>
+It has the following elements based on a <a class="ext-link" href="http://en.wikipedia.org/wiki/ISO_7812"><span class="icon">​</span>ISO/IEC standard 7812</a>: identification number of issuer (7 characters max.) and identification number of card. Identification number of issuer consisted of: Major Industry Identifier - MII (2 characters, for tellecomunications code is 89); <a class="ext-link" href="http://en.wikipedia.org/wiki/List_of_country_calling_codes"><span class="icon">​</span>country code</a> (1 to 3 characters); identification of the issuer (mobile operator, the rest characters). Identification number of card: account identification number (up to 12 characters) and checksum computed by <a class="ext-link" href="http://en.wikipedia.org/wiki/Luhn_algorithm"><span class="icon">​</span>Luhn algorithm</a>].
+</p>
+<ul><li>number for emergency call (depends on operator of the network),
+</li></ul><ul><li>other data needed to transfer data between operator of the network and mobile phone user, for example SMSC (Short Message Service Center) number, Service Provider Name (SPN), Service Dialing Numbers (SDN), etc.,
+</li></ul><ul><li>logical controls for controlling access to data on a SIM card.
+</li></ul><h2 id="ReadingSIMcards">Reading SIM cards</h2>
+<p>
+For reading SIM cards you need SIM card reader.
+</p>
+<p>
+Basically you need:
+</p>
+<ul><li><a class="ext-link" href="http://ladyada.net/make/simreader/solder.html"><span class="icon">​</span>some hardware</a> (you can build your own for a few USD dollars or buy a starter kit);
+</li><li>9 V battery,
+</li><li><a class="ext-link" href="http://ladyada.net/make/simreader/download.html"><span class="icon">​</span>pySIMReader script</a> (for Linux, Mac and Windows);
+</li><li>Python with pySerial and wxPython libraries.
+</li></ul><p>
+<a href="/archive/raw-attachment/wiki/simreader/SIMreader.jpg" style="padding:0; border:none"><img alt="SIM Card Reader" src="/archive/raw-attachment/wiki/simreader/SIMreader.jpg" title="SIM Card Reader"/></a>
+</p>
+<p>
+Since SIM Card Reader from Ladyada.net uses serial port for connecting to computer, you may also need serial to USB converter cable, for instance USB-serial DB09 Aten. Under Linux you will have emulated serial port on /dev/ttyUSB0.
+</p>
+<p>
+Then you unzip Python scripts, connect the reader, insert SIM card and run the script:
+</p>
+<pre class="wiki">python pySimReader.py
+</pre><p>
+Then you select the serial port where SIM Card Reader is connected and then you can read your SIM card. However, you need to enter your PIN code, because data on SIM card are locked with it.
+</p>
+<p>
+With the program you can:
+</p>
+<ul><li>read basic info from SIM card;
+</li><li>read phone directory
+</li><li>read SMS messages and recover deleted SMS messages
+</li><li>read last dialed number
+</li></ul><p>
+<a href="/archive/raw-attachment/wiki/simreader/simread1.png" style="padding:0; border:none"><img alt="Phonebook entries" src="/archive/raw-attachment/wiki/simreader/simread1.png" title="Phonebook entries"/></a>
+</p>
+<p>
+<a href="/archive/raw-attachment/wiki/simreader/simread2.png" style="padding:0; border:none"><img alt="SMS messages" src="/archive/raw-attachment/wiki/simreader/simread2.png" title="SMS messages"/></a>
+</p>
+<p>
+<em>Please note, that some of this information is not stored on a SIM card, because new mobile phones save that info in their internal memory.</em>
+</p>
+</div>
+<div class="trac-modifiedby">
+<span><a class="wayback" href="https://web.archive.org/web/2017/https://svn.berlin.ccc.de/projects/airprobe/wiki/simreader?action=diff&amp;version=5" title="Not part of this archive: opens the copy in the Internet Archive Wayback Machine">Last modified</a> <span class="trac-date" title="Jan 27, 2009, 11:38:01 AM">on Jan 27, 2009</span></span>
+
+</div>
+</div>
+<div id="attachments">
+<h3 class="foldable">Attachments <span class="trac-count">(3)</span></h3>
+<div>
+<ul>
+<li>
+<a href="/archive/raw-attachment/wiki/simreader/SIMreader.jpg" title="View attachment">SIMreader.jpg</a><a class="trac-rawlink" href="/archive/raw-attachment/wiki/simreader/SIMreader.jpg" title="Download">​</a>
+       (<span title="95843 bytes">93.6 KB</span>) -
+      added by <em>MatejKovacic</em> <span class="trac-date" title="Jan 15, 2009, 11:00:57 AM">Jan 15, 2009</span>.
+                <q>SIM Card Reader</q>
+</li>
+<li>
+<a href="/archive/raw-attachment/wiki/simreader/simread1.png" title="View attachment">simread1.png</a><a class="trac-rawlink" href="/archive/raw-attachment/wiki/simreader/simread1.png" title="Download">​</a>
+       (<span title="13055 bytes">12.7 KB</span>) -
+      added by <em>MatejKovacic</em> <span class="trac-date" title="Jan 15, 2009, 11:06:06 AM">Jan 15, 2009</span>.
+                <q>Phonebook entries</q>
+</li>
+<li>
+<a href="/archive/raw-attachment/wiki/simreader/simread2.png" title="View attachment">simread2.png</a><a class="trac-rawlink" href="/archive/raw-attachment/wiki/simreader/simread2.png" title="Download">​</a>
+       (<span title="59385 bytes">58.0 KB</span>) -
+      added by <em>MatejKovacic</em> <span class="trac-date" title="Jan 15, 2009, 11:06:22 AM">Jan 15, 2009</span>.
+                <q>SMS messages</q>
+</li>
+</ul>
+<p>
+            Download all attachments as: <a class="wayback" href="https://web.archive.org/web/2017/https://svn.berlin.ccc.de/projects/airprobe/zip-attachment/wiki/simreader/" rel="nofollow" title="Not part of this archive: opens the copy in the Internet Archive Wayback Machine">.zip</a>
+</p>
+</div>
+</div>
+</div>
+<div id="altlinks">
+<h3>Download in other formats:</h3>
+<ul>
+<li class="last first">
+<a href="/archive/wiki-source/simreader.txt" rel="nofollow">Plain Text</a>
+</li>
+</ul>
+</div>

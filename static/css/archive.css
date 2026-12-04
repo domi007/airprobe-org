@@ -1,0 +1,32 @@
+/* Additions on top of Trac's own trac.css for the archived pages. */
+#archive-banner {
+  position: sticky; top: 0; z-index: 100;
+  margin: -10px -10px 1em; padding: .6em 1em;   /* cancels the 10px body margin of trac.css */
+  background: #2b2b2b; color: #ddd; border-bottom: 3px solid #b00;
+  font: 13px/1.45 Verdana, Arial, 'Bitstream Vera Sans', Helvetica, sans-serif;
+}
+#archive-banner .ab-inner { max-width: 70em; margin: 0 auto; }
+#archive-banner a, #archive-banner a:visited { color: #fff; border-bottom: 1px dotted #aaa; }
+#archive-banner a:hover { background: none; border-bottom-color: #fff; }
+#archive-banner .ab-title { color: #fff; font-size: 1.15em; margin-right: .6em; }
+#archive-banner .ab-home { float: right; font-weight: bold; margin-left: 1em; border: 0; }
+#archive-banner .ab-detail { display: block; color: #bbb; font-size: .92em; }
+#archive-banner .wayback-sample { color: #999; }
+
+#header #logo { border: 0; }
+#header .site-name { font: bold 2.4em 'Trebuchet MS', Verdana, sans-serif; color: #b00; letter-spacing: -1px; }
+
+/* Links to pages that were not captured: they go to the Wayback Machine. */
+#main a.wayback, #main a.wayback:visited { color: #888; border-bottom: 1px dotted #aaa; }
+#main a.wayback::after { content: " ↗"; font-size: .85em; }
+#main .trac-date { border-bottom: 1px dotted #bbb; }
+
+#main { overflow-x: auto; }
+
+@media (max-width: 700px) {
+  #archive-banner .ab-home { float: none; display: block; }
+  #main img { max-width: 100%; height: auto; }
+}
+
+/* Links to pages that were never captured anywhere. */
+#main .not-archived { color: #999; }

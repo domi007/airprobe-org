@@ -1,0 +1,58 @@
+---
+title: "WorkingWithTheUSRP"
+url: "/archive/wiki/WorkingWithTheUSRP/"
+trac_path: "/wiki/WorkingWithTheUSRP"
+kind: "wiki"
+css: ["wiki"]
+original: "https://svn.berlin.ccc.de/projects/airprobe/wiki/WorkingWithTheUSRP"
+captured: "2016-08-06T18:22:37Z"
+wayback: "https://web.archive.org/web/20160806182237/https://svn.berlin.ccc.de/projects/airprobe/wiki/WorkingWithTheUSRP"
+---
+<div class="noprint" id="pagepath">
+<a class="pathentry first" href="/archive/" title="View WikiStart">wiki:</a><a class="pathentry" href="/archive/wiki/WorkingWithTheUSRP/" title="View WorkingWithTheUSRP">WorkingWithTheUSRP</a>
+</div>
+
+
+<div class="wiki" id="content">
+<div class="wikipage searchable">
+<div class="trac-content" id="wikipage"><p>
+Here are step by step instructions to work with the USRP
+</p>
+<p>
+(Work in Progress)
+</p>
+<ul><li>Get and install the GNU Radio software from <a class="ext-link" href="http://www.gnuradio.org"><span class="icon">​</span>http://www.gnuradio.org</a>
+</li><li>Get the airprobe GIT repository:
+<ul><li>git clone <a class="ext-link" href="git://svn.berlin.ccc.de/airprobe"><span class="icon">​</span>git://svn.berlin.ccc.de/airprobe</a>
+</li></ul></li><li>Build the frame decoder:
+<ul><li>cd airprobe/gsmdecode
+</li><li>./bootstrap
+</li><li>./configure
+</li><li>make
+</li><li>cd ..
+</li></ul></li><li>Build the acquisition software:
+<ul><li>cd gsm-tvoid
+</li><li>./bootstrap
+</li><li>./configure
+</li><li>make
+</li></ul></li><li>Try it out using a recording:
+<ul><li>cd src/python
+</li><li>wget <a class="ext-link wayback" href="https://web.archive.org/web/20161206094822id_/https://svn.berlin.ccc.de/projects/airprobe/raw-attachment/wiki/DeModulation/capture_941.8M_112.cfile" title="Not part of this archive: opens the copy in the Internet Archive Wayback Machine"><span class="icon">​</span>https://svn.berlin.ccc.de/projects/airprobe/raw-attachment/wiki/DeModulation/capture_941.8M_112.cfile</a>
+</li><li>./go.sh capture_941.8M_112.cfile
+</li></ul></li><li>Try decoding a live channel (replace 34 by something suitable):
+<ul><li>./gsm_scan.py -SN -pd -c 34| ../../../gsmdecode/src/gsmdecode -i
+</li></ul></li></ul></div>
+<div class="trac-modifiedby">
+<span><a class="wayback" href="https://web.archive.org/web/2017/https://svn.berlin.ccc.de/projects/airprobe/wiki/WorkingWithTheUSRP?action=diff&amp;version=1" title="Not part of this archive: opens the copy in the Internet Archive Wayback Machine">Last modified</a> <span class="trac-date" title="Feb 11, 2009, 2:18:10 PM">on Feb 11, 2009</span></span>
+
+</div>
+</div>
+</div>
+<div id="altlinks">
+<h3>Download in other formats:</h3>
+<ul>
+<li class="last first">
+<a href="/archive/wiki-source/WorkingWithTheUSRP.txt" rel="nofollow">Plain Text</a>
+</li>
+</ul>
+</div>

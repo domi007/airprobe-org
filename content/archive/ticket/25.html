@@ -1,0 +1,153 @@
+---
+title: "#25 (Unsubcriptable object in gsm_scan.py)"
+url: "/archive/ticket/25/"
+trac_path: "/ticket/25"
+kind: "ticket"
+css: ["ticket"]
+original: "https://svn.berlin.ccc.de/projects/airprobe/ticket/25"
+captured: "2015-11-02T23:45:53Z"
+wayback: "https://web.archive.org/web/20151102234553/https://svn.berlin.ccc.de/projects/airprobe/ticket/25"
+weight: 25
+---
+<div class="nav" id="ctxtnav">
+
+<ul>
+<li class="first"><span>← <a class="prev" href="/archive/ticket/24/" title="Ticket #24">Previous Ticket</a></span></li><li class="last"><span><a class="next" href="/archive/ticket/26/" title="Ticket #26">Next Ticket</a> →</span></li>
+</ul>
+
+</div>
+
+<div class="ticket" id="content">
+<div class="trac-content" id="ticket">
+<div class="date">
+<p>Opened <span class="trac-date" title="Aug 23, 2011, 12:40:44 AM">on Aug 23, 2011</span></p>
+</div>
+<h2>
+<a class="trac-id" href="/archive/ticket/25/">#25</a>
+<span class="trac-status">
+new
+</span>
+<span class="trac-type">
+defect
+</span>
+</h2>
+<h1 class="searchable" id="trac-ticket-title">
+<span class="summary">Unsubcriptable object in gsm_scan.py</span>
+</h1>
+<table class="properties">
+<tr>
+<th id="h_reporter">Reported by:</th>
+<td class="searchable" headers="h_reporter">mrnowls</td>
+<th id="h_owner">Owned by:</th>
+<td headers="h_owner">somebody</td>
+</tr>
+<tr>
+<th id="h_priority">
+          Priority:
+        </th>
+<td headers="h_priority">
+major
+</td>
+<th class="missing" id="h_milestone">
+          Milestone:
+        </th>
+<td headers="h_milestone">
+
+</td>
+</tr><tr>
+<th id="h_component">
+          Component:
+        </th>
+<td headers="h_component">
+component1
+</td>
+<th class="missing" id="h_version">
+          Version:
+        </th>
+<td headers="h_version">
+
+</td>
+</tr><tr>
+<th class="missing" id="h_keywords">
+          Keywords:
+        </th>
+<td class="searchable" headers="h_keywords">
+</td>
+<th class="missing" id="h_cc">
+          Cc:
+        </th>
+<td class="searchable" headers="h_cc">
+</td>
+</tr>
+</table>
+<div class="description">
+<h3 id="comment:description">
+      Description
+    </h3>
+<div class="searchable">
+<p>
+I tried running <tt>gsm_scan.py</tt> and got the following error. I compared against <tt>gsm_scan_light.py</tt> and found that the indexing methods used in function <tt>pick_subdevice</tt> differed between the two scan programs. Changing <tt>pick_subdevice</tt> in <tt>gsm_scan.py</tt> to match that in <tt>gsm_scan_light.py</tt> fixed the problem. Can someone apply the patch to the repo?<br/>
+</p>
+<p>
+Fix:<br/>
+</p>
+<pre class="wiki">--- gsm_scan.py	2011-08-22 18:29:14.775858708 -0400
++++ gsm_scan_new.py	2011-08-22 18:31:24.888376857 -0400
+@@ -85,9 +85,9 @@
+ 
+ ####################
+ def pick_subdevice(u):
+-	if u.db[0][0].dbid() &gt;= 0:
++	if u.db(0, 0).dbid() &gt;= 0:
+ 		return (0, 0)
+-	if u.db[1][0].dbid() &gt;= 0:
++	if u.db(1, 0).dbid() &gt;= 0:
+ 		return (1, 0)
+ 	return (0, 0)
+</pre><p>
+Stack dump:<br/>
+</p>
+<pre class="wiki">$ ./gsm_scan.py -p d -r u -c 242 | gsmdecode -i
+% offset =  0.0 clock =  64000000.0
+fusb_block_size = 4096
+fusb_nblocks    = 16
+Traceback (most recent call last):
+  File "./gsm_scan.py", line 731, in &lt;module&gt;
+    main()
+  File "./gsm_scan.py", line 726, in main
+    app = stdgui2.stdapp(app_flow_graph, "GSM Scanner", nstatus=1)
+  File "/usr/local/lib/python2.6/dist-packages/gnuradio/wxgui/stdgui2.py", line 36, in __init__
+    wx.App.__init__ (self, redirect=False)
+  File "/usr/lib/python2.6/dist-packages/wx-2.8-gtk2-unicode/wx/_core.py", line 7978, in __init__
+    self._BootstrapApp()
+  File "/usr/lib/python2.6/dist-packages/wx-2.8-gtk2-unicode/wx/_core.py", line 7552, in _BootstrapApp
+    return _core_.PyApp__BootstrapApp(*args, **kwargs)
+  File "/usr/local/lib/python2.6/dist-packages/gnuradio/wxgui/stdgui2.py", line 39, in OnInit
+    frame = stdframe (self.top_block_maker, self.title, self._nstatus)
+  File "/usr/local/lib/python2.6/dist-packages/gnuradio/wxgui/stdgui2.py", line 60, in __init__
+    self.panel = stdpanel (self, self, top_block_maker)
+  File "/usr/local/lib/python2.6/dist-packages/gnuradio/wxgui/stdgui2.py", line 81, in __init__
+    self.top_block = top_block_maker (frame, self, vbox, sys.argv)
+  File "./gsm_scan.py", line 172, in __init__
+    self.setup_flowgraph()	
+  File "./gsm_scan.py", line 552, in setup_flowgraph
+    self.setup_usrp()
+  File "./gsm_scan.py", line 364, in setup_usrp
+    options.rx_subdev_spec = pick_subdevice(self.ursp)
+  File "./gsm_scan.py", line 88, in pick_subdevice
+    if u.db[0][0].dbid() &gt;= 0:
+TypeError: 'instancemethod' object is unsubscriptable
+</pre>
+</div>
+</div>
+</div>
+<div style="display: none">
+<div style="position: relative">
+
+</div>
+<h3 class="foldable">Change History <span class="trac-count">(0)</span></h3>
+<div id="changelog">
+</div>
+</div>
+
+</div>

@@ -1,0 +1,25 @@
+fenix@fenix-david:~/airprobe/gsm-receiver/src/python$ sudo ./gsm_receive.py -I capture_951M_112.cfile -d 112
+>>> gr_fir_ccc: using SSE
+>>> gr_fir_ccf: using SSE
+gr_buffer::allocate_buffer: warning: tried to allocate
+   115 items of size 568. Due to alignment requirements
+   512 were allocated.  If this isn't OK, consider padding
+   your structure to a power-of-two bytes.
+   On this platform, our allocation granularity is 4096 bytes.
+error: sch: conv_decode (11)
+../../../../src/lib/decoder/sch.c:260 ERR: conv_decode 11
+error: sch: conv_decode (9)
+../../../../src/lib/decoder/sch.c:260 ERR: conv_decode 9
+error: sch: conv_decode (10)
+../../../../src/lib/decoder/sch.c:260 ERR: conv_decode 10
+error: sch: conv_decode (8)
+../../../../src/lib/decoder/sch.c:260 ERR: conv_decode 8
+error: sch: conv_decode (11)
+../../../../src/lib/decoder/sch.c:260 ERR: conv_decode 11
+error: sch: conv_decode (11)
+../../../../src/lib/decoder/sch.c:260 ERR: conv_decode 11
+error: sch: conv_decode (12)
+../../../../src/lib/decoder/sch.c:260 ERR: conv_decode 12
+error: sch: conv_decode (10)
+../../../../src/lib/decoder/sch.c:260 ERR: conv_decode 10
+==================================================

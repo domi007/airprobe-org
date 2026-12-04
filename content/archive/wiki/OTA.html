@@ -1,0 +1,97 @@
+---
+title: "OTA"
+url: "/archive/wiki/OTA/"
+trac_path: "/wiki/OTA"
+kind: "wiki"
+css: ["wiki"]
+original: "https://svn.berlin.ccc.de/projects/airprobe/wiki/OTA"
+captured: "2016-03-26T04:04:58Z"
+wayback: "https://web.archive.org/web/20160326040458/https://svn.berlin.ccc.de/projects/airprobe/wiki/OTA"
+---
+<div class="noprint" id="pagepath">
+<a class="pathentry first" href="/archive/" title="View WikiStart">wiki:</a><a class="pathentry" href="/archive/wiki/OTA/" title="View OTA">OTA</a>
+</div>
+
+
+<div class="wiki" id="content">
+<div class="wikipage searchable">
+<div class="trac-content" id="wikipage"><h2 id="Over-the-AirOTAattack">Over-the-Air (OTA) attack</h2>
+<p>
+OTA (Over-The-Air) is a technology used to communicate with, download applications to, and manage a SIM card without being connected physically to the card. With OTA, Network Operator can introduce new SIM services and modify the contents of SIM cards without having to reissue it. With OTA, SIM card can be remotely managed and STK (SIM Toolkit) applications downloaded dynamically. Mobile Operator could be using the OTA mechanism to send binary java applets via SMS (several kilo bytes) to the SIM. These applets could be installed secretly without the user knowing (actually this depends on the handset). The java applets has access to GSM functionality and the Mobile Phone itself. The details of the interface are defined in GSM 11.11 and 11.14.
+</p>
+<p>
+Please, do not confuse OTA with <a class="ext-link" href="http://en.wikipedia.org/wiki/OTA_bitmap"><span class="icon">​</span>over-the-air bitmap</a>, a data format developed by Nokia for sending images via SMS.
+</p>
+<p>
+The operator sends service requests to an OTA Gateway which transforms the requests into SMS and sends it onto a Short Message Service Centre (SMSC). This special SMS is then transmitted to SIM card.
+</p>
+<p>
+According to company Company <span class="missing wiki">GemPlus?</span>, <a class="ext-link" href="http://www.gemplus.com/pss/telecom/technos/ota/index.html"><span class="icon">​</span>which offers techology for OTA services</a>, the following components are needed:
+</p>
+<ul><li>A back end system to send requests
+</li><li>An OTA Gateway to process the requests in an understandable format to the SIM card. OTA Gateway has to be phase 2+ in the GSM standard.
+</li><li>An SMSC to send requests through the GSM network. Message sent to the SMSC needs to be formatted using the right set of parameters as described in GSM 03.48.
+</li><li>A bearer to transport the request (SMS message)
+</li><li>Mobile equipment to receive the request and transmit it to the SIM card. Mobile Phone has to be Sim Tool Kit compliant.
+</li><li>A SIM card to receive and execute the request
+</li></ul><p>
+<a class="ext-link" href="http://en.wikipedia.org/wiki/Over_The_Air_Programmable"><span class="icon">​</span>OTA software delivery</a> can be initiated upon action, such as a call to the provider's customer support system, or can be performed automatically. Verizon Wireless in the U.S. provides a number of OTA functions (updates for phone configuration and updates of the Preferred Roaming List) to its subscribers via the *228 service code. OTA by SMS is not limited to cellular network operators. OTA messages may also be generated <strong>by third parties</strong> and sent directly to the handset. For example, UK VoIP operator aql uses an OTA configuration message to automatically configure the SIP VoIP client on Nokia's E-Series handsets when users sign up for their mobile VoIP service.
+</p>
+<h2 id="OTAviaspecialSMS">OTA via special SMS</h2>
+<p>
+An OTA SMS can be several kilobytes in size using the SMS concatenation protocol. The OTA SMS is first received by the Mobile Equipment and then forwarded (depending on the handset - silently or not) to the SIM. The SIM then checks the security of the SMS (if requested) and processes the SMS.
+</p>
+<p>
+The SMS that most people know are send to the Mobile Equipment (ME) and appear in the inbox of the phone. Another kind of SMS can be send to the SIM directly. Only the Mobile Operator should be able to send an SMS to the SIM (PID 0x7F, Network -&gt; SIM). In practice is it possible on many networks to send a SMS from any mobile phone via the network to the SIM in another mobile phone (SIM -&gt; SIM) without this SMS beeing firewalled by the network. In networks where such SMS are correctly firewalled a SMS directly to the SIM can be send via direct access to an SMSC. There are many SMSC providers on the internet that offer raw access to the SMSC gateway via which SMS to the SIM can be send, but most of SMSC servers are not configured to forward correct <a class="ext-link" href="http://www.decodesystems.com/smartcards.html"><span class="icon">​</span>APDU (Application Protocol Data Units) packets</a>.
+</p>
+<ul><li>The SIM Toolkit Application is specified in <a class="ext-link" href="http://www.3gpp.org/ftp/Specs/archive/31_series/31.111/"><span class="icon">​</span>TS 31.111</a>, <a class="ext-link" href="http://www.3gpp.org/ftp/Specs/archive/02_series/02.19"><span class="icon">​</span>GSM 02.19</a> and <a class="ext-link" href="http://www.3gpp.org/ftp/Specs/archive/22_series/22.038"><span class="icon">​</span>3GPP 22.038</a>.
+</li></ul><ul><li>Java applets (<a class="ext-link" href="http://www.3gpp.org/ftp/Specs/archive/03_series/03.19/"><span class="icon">​</span>GSM 03.19</a>) or C written ELF binaries (<a class="ext-link" href="http://www.3gpp.org/ftp/Specs/archive/31_series/31.131/"><span class="icon">​</span>TS 31.131</a>) can be installed and executed on the SIM.
+</li></ul><ul><li>SMS-PP Data Download (GSM 11.14 7.1): MS can install binary on SIM remotely. user is not notified.
+</li></ul><ul><li>Call Control (GSM 11.14 4.5): Any outgoing call request is first passed to sim. Sim can modify this call request. This can be used to listen to mobile subscribers: Any time a call is made initiate a conference call to original number and your own mobile.
+</li></ul><ul><li>Security Mechanisms (GSM 03.48): Security Mechanisms for the SIM applicaton toolkit 
+</li></ul><h2 id="FOTAandLAWMO">FOTA and LAWMO</h2>
+<p>
+There is also another quite similar technology, called Firmware Over the Air (FOTA). Open Mobile Alliance has released <a class="ext-link" href="http://www.openmobilealliance.org/technical/release_program/docs/ets/oma-ets-fumo-v1_0-20061215-c.pdf"><span class="icon">​</span>specification on Firmware Update Management</a> which standardize the method for FOTA. FOTA is used by Motorola (<a class="ext-link" href="http://www.wmexperts.com/reviews/smartphones/motorola_q9h_silver_firmware_u.html"><span class="icon">​</span>Motorola Q9h Silver phone</a>), iPhone and many other vendors. It is estimated, that <a class="ext-link" href="http://en.wikipedia.org/wiki/FOTA_(technology)"><span class="icon">​</span>around 50% of new mobile phones</a> support FOTA functionality. There are also <a class="ext-link" href="http://www.wirelessweek.com/Article-Getting-OTA-Right.aspx"><span class="icon">​</span>efforts to make this updates "seamless"</a> (not visible to end-user).
+</p>
+<p>
+There is also <a class="ext-link" href="http://member.openmobilealliance.org/ftp/Public_documents/DM/LAWMO/Permanent_documents/"><span class="icon">​</span>Open Mobile Alliance’s Lock-And-Wipe Management Object 1.0 specification</a> (LAWMO) designed to protect a user’s data when a device is sold or stolen. If the device is lost or stolen, user may request to lock the device and wipe all the data from the device. If the device is returned, the user can also request to unlock the device.
+</p>
+<h2 id="Papersandadditionalinfo">Papers and additional info</h2>
+<ul><li><a class="ext-link" href="http://www.riscure.com/contact/article-on-sim-attack-scenario.html"><span class="icon">​</span>Article on SIM Attack Scenario</a>
+</li><li><a class="ext-link" href="http://wiki.thc.org/gsm/simtoolkit"><span class="icon">​</span>SIM Toolkit</a>
+</li><li><a class="ext-link" href="http://www.gemplus.com/pss/telecom/technos/ota/index.html"><span class="icon">​</span>GemPlus about OTA</a>
+</li><li><a class="ext-link" href="http://wiki.thc.org/gsm/simtoolkit?action=AttachFile&amp;do=get&amp;target=Gemplus_Training_OTA_part1.pdf"><span class="icon">​</span>Over-The-Air (OTA) technology</a>, Gemplus OTA Training / Overview, 2003
+</li><li><a class="ext-link" href="http://www.tele-pak.com/plastic-cards/otacards.html"><span class="icon">​</span>OTA card by TelePak Inc.</a>
+</li><li><a class="ext-link" href="http://www.isaac.cs.berkeley.edu/isaac/gsm.html"><span class="icon">​</span>GSM Cloning</a>
+</li><li><a class="ext-link" href="http://www.riscure.com/fileadmin/images/Docs/ISB0707MW.pdf"><span class="icon">​</span>Advances in Smartcard Security</a>, by Marc Witteman, Riscure, 2002.
+</li><li><a class="ext-link" href="http://www.riscure.com/fileadmin/images/Docs/RSA2004.pdf"><span class="icon">​</span>Java Card Security</a> by Marc Witteman, Riscure company, 26 February 2004.
+</li><li><a class="ext-link" href="http://wiki.thc.org/gsm/simtoolkit?action=AttachFile&amp;do=get&amp;target=studienarbeit_sms_und_sim_v0_11.pdf"><span class="icon">​</span>Sicherheitseigenschaften in GSM-Netzwerken - SIM-Karten und SMS Studienarbeit am Institut für Algorithmen und Kognitive Systeme</a> by Axel Rengstorf, September 2007.
+</li><li><a class="ext-link" href="http://www.utica.edu/academic/institutes/ecii/publications/articles/EFE3EDD5-0AD1-6086-28804D3C49D798A0.pdf"><span class="icon">​</span>Forensics and Sim Cards: an Overview</a>, by Fabio Casadei, Antonio Savoldi and Paolo Gubian, University of Brescia, Fall 2006.
+</li><li><a class="ext-link" href="http://berlin.ccc.de/~tobias/smsfeatures/"><span class="icon">​</span>SMS &amp; all its features</a>, presentation by Tobias Engel, 2001 (in German).
+</li></ul><h2 id="ExploitsAbuses"><span class="missing wiki">Exploits/Abuses?</span></h2>
+<ul><li><a class="ext-link" href="http://www.schneier.com/blog/archives/2006/12/remotely_eavesd_1.html"><span class="icon">​</span>Remotely Eavesdropping on Cell Phone Microphones</a>
+</li><li><a class="ext-link" href="http://www.spinellis.gr/pubs/jrnl/2007-Spectrum-AA/html/PS07.pdf"><span class="icon">​</span>The Athens Affair</a>
+</li><li><a class="ext-link" href="http://forum.xda-developers.com/showthread.php?t=395389"><span class="icon">​</span>HTC Vulnerability: Remote executing .EXE files via SL/SI SMS (silently)</a>
+<ul><li><a class="ext-link" href="http://www.youtube.com/watch?v=QhJ5SgD-bdQ"><span class="icon">​</span>Compromising Windows Mobile using a Wap-Push Message</a>
+</li></ul></li><li><a class="ext-link" href="http://www.riscure.com/contact/article-on-sim-attack-scenario.html"><span class="icon">​</span>Article on SIM Attack Scenario</a> - company Riscure demonstrated how an attacker can remotely control and terminate SIM cards of subscribers by sending a specific data-download SMS to the card. Once terminated, the SIM card is useless and the customer is forced to visit the nearest GSM shop to have his or her SIM swapped.
+</li><li><a class="ext-link" href="http://berlin.ccc.de/~tobias/cos/s60-curse-of-silence-advisory.txt"><span class="icon">​</span>Remote SMS/MMS Denial of Service for Nokia S60 phones</a>, including <a class="ext-link" href="http://berlin.ccc.de/~tobias/cos/s60-curse-of-silence-demo.avi"><span class="icon">​</span>video</a>.
+</li></ul><h2 id="Software">Software</h2>
+<ul><li><a class="ext-link" href="http://users.net.yu/~dejan/"><span class="icon">​</span>SimScan v2.01</a> (for Windows). With this program you can analyze ATR, CLA+INS, FILES, Key, can write IMSI and Ki to GSM a38 SIM Gold Card (PIC 16f84 &amp; EEPROM 24c16). Finding Ki works on SIM cards from 2000-2002 with COMP128-1 ciphering algorithm.
+</li><li><a class="ext-link" href="http://wiki.thc.org/gsm/simtoolkit?action=AttachFile&amp;do=get&amp;target=easyota-1.2.4.rar"><span class="icon">​</span>easyota-1.2.4.rar</a>, software to create fully SMS-PP download compliant SMS (<em>I didn't tested it and cannot find additional info about</em>).
+</li><li><a class="ext-link" href="http://www.nobbi.com/pduspy.htm"><span class="icon">​</span>PDUSpy</a>, a software to create custom SMS / PDU messages. There are two ways of sending and receiving SMS messages: by text mode and by PDU (Protocol Sescription Unit) mode. The PDU string contains not only the message, but also a lot of meta-information about the sender, his SMS service  center, the time stamp etc. Mobile phone can communicate with PDUspy if it has support for AT+CMEE, AT+CMGF=0, AT+CPMS and AT+CMGL commands.
+</li><li><a class="ext-link" href="http://www.silentservices.de/HushSMS.html"><span class="icon">​</span>HushSMS</a> Windows Mobile 5 and 6 based PocketPC software for sending silent SMS messages to the mobile phone. The message is discarded on the target phone and no trace exists, however, you will get back a message from the operator that your message has been delivered, proving that your message has been received, and thus you can know that the owners phone is switched on.
+</li></ul></div>
+<div class="trac-modifiedby">
+<span><a class="wayback" href="https://web.archive.org/web/2017/https://svn.berlin.ccc.de/projects/airprobe/wiki/OTA?action=diff&amp;version=8" title="Not part of this archive: opens the copy in the Internet Archive Wayback Machine">Last modified</a> <span class="trac-date" title="Jul 31, 2009, 11:40:06 AM">on Jul 31, 2009</span></span>
+
+</div>
+</div>
+</div>
+<div id="altlinks">
+<h3>Download in other formats:</h3>
+<ul>
+<li class="last first">
+<a href="/archive/wiki-source/OTA.txt" rel="nofollow">Plain Text</a>
+</li>
+</ul>
+</div>

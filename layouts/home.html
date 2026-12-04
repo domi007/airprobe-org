@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.Title }} – a tribute to airprobe</title>
+  <meta name="description" content="{{ site.Params.description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+  <main class="split">
+    {{- with site.Params.today_url }}
+    <a class="half today" href="{{ . }}">
+    {{- else }}
+    <div class="half today soon">
+    {{- end }}
+      <svg class="wave" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C 25 0, 25 0, 50 50 S 75 100, 100 50 S 125 0, 150 50 S 175 100, 200 50 S 225 0, 250 50 S 275 100, 300 50 S 325 0, 350 50 S 375 100, 400 50"/></svg>
+      <div class="inner">
+        <p class="kicker">Now</p>
+        <h2>Capturing and demodulating GSM today</h2>
+        <p>Where the work airprobe started continues: current tools, hardware and how-tos for receiving and decoding GSM from the air.</p>
+        <span class="go">{{ if site.Params.today_url }}Go there →{{ else }}Coming soon{{ end }}</span>
+      </div>
+    {{- if site.Params.today_url }}
+    </a>
+    {{- else }}
+    </div>
+    {{- end }}
+    <a class="half archive" href="/archive/">
+      <div class="inner">
+        <p class="kicker">Then</p>
+        <h2>The archived airprobe content</h2>
+        <p>The original airprobe wiki, tickets and roadmap, restored from the Internet Archive and kept as they were.</p>
+        <span class="go">Go to the archive →</span>
+      </div>
+    </a>
+  </main>
+  <footer class="tribute">
+    <strong>airprobe</strong> — the open-source GSM air-interface analysis tool. This site is a tribute to the project and its creator, Piotr Krysik.
+  </footer>
+</body>
+</html>
