@@ -1,10 +1,10 @@
 # airprobe.org
 
-A tribute to **airprobe**, the open-source GSM air-interface analysis tool, and its creator Piotr Krysik.
+A tribute to **airprobe**, the open-source GSM air-interface analysis tool.
 Static site built with [Hugo](https://gohugo.io) and hosted on Cloudflare (static assets, no server code).
 
 - `/` — landing page split in two: *capturing and demodulating GSM today* (left, to be written) and
-  *the archived airprobe content* (right).
+  *archived version of airprobe.org* (right).
 - `/archive/` — the old airprobe project site, restored from the Internet Archive, with an
   "Archived airprobe.org content" banner on every page.
 
